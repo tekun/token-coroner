@@ -1,0 +1,56 @@
+[
+ {
+  "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+  "symbol": "AU79",
+  "question": "Is dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump likely to survive the week?",
+  "verdict": "Already dead",
+  "tone": "bad",
+  "generated_at": "2026-12-10 09:08 UTC",
+  "sha256": "4cca406f5d8a1799bae791a571032fb00225d2c663b9e31d8f67ed985ef74bb5"
+ },
+ {
+  "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+  "symbol": "HNR",
+  "question": "Is J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump a rug? It graduated minutes ago.",
+  "verdict": "High risk",
+  "tone": "bad",
+  "generated_at": "2026-12-10 09:08 UTC",
+  "sha256": "a20fb399a7609cf0c62657c9bcc1f1d86d692e1424924d4c43b96d35db04f1ba"
+ },
+ {
+  "mint": "SUtbNdcwviu97RAwmgrzoJjvrUxDfdi5mGNVskpGeGw",
+  "symbol": "NEURABOOK",
+  "question": "Is this new pump.fun graduate likely to survive the week?",
+  "verdict": "Long odds",
+  "tone": "warn",
+  "generated_at": "2026-12-10 09:07 UTC",
+  "sha256": "96456130a506670849f428d5949358ffdc1f833cd88c684a45799202cac489ab"
+ },
+ {
+  "mint": "D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump",
+  "symbol": "DEADFRESH",
+  "question": "Is D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump likely to survive the week?",
+  "verdict": "Better than most graduates",
+  "tone": "warn",
+  "generated_at": "2026-12-10 09:08 UTC",
+  "sha256": "1b2fd7e16c9574f4ed8b9bd094d395705f20d32a2882c27f5a0122dace13cea5"
+ },
+ {
+  "mint": "12hGLWRaBgUNCXwLH76Ky6TMieatjvLSayLduoAopump",
+  "symbol": "VCITY",
+  "question": "Is 12hGLWRaBgUNCXwLH76Ky6TMieatjvLSayLduoAopump likely to survive the week?",
+  "verdict": "Long odds",
+  "tone": "warn",
+  "generated_at": "2026-12-10 09:09 UTC",
+  "sha256": "37754a97c2f85449acd671d39ab894d3081d8ccb8f2df468d493906680fce34f"
+ },
+ {
+  "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+  "symbol": "Fartcoin",
+  "question": "Is Fartcoin still alive, or is it another pump.fun corpse?",
+  "verdict": "Past the first week",
+  "tone": "neutral",
+  "generated_at": "2026-12-10 09:11 UTC",
+  "sha256": "d72b87ee517e09fdb3a416be3bfa3fd751ba674d0d622f913a56ab03bf911693"
+ }
+]

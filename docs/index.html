@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Coroner: an AI agent that autopsies Solana tokens</title>
+<meta name="description" content="Ask about a Solana token. An AI agent calls CoinGecko on-chain endpoints, Solana RPC and survival base rates from 5,417 past launchpad graduations, and returns a cited dossier.">
+<style>
+:root {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919; --surface-2: #222222;
+  --grid: #303030; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --series-1: #338ced; --neutral: #8a8a8a;
+  --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); }
+a { color: var(--series-1); }
+header, main, footer { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+h1 span { color: var(--text-secondary); font-weight: 400; }
+.sub { color: var(--text-secondary); margin: 6px 0 18px; max-width: 760px; }
+.card { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+.ask { display: flex; gap: 8px; }
+.ask input { flex: 1; background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--grid);
+  border-radius: 8px; padding: 10px 12px; font: inherit; }
+button { background: var(--series-1); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.mode { color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+.demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.demo { background: var(--surface-2); border: 1px solid var(--grid); border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: left; color: var(--text-primary); }
+.demo[aria-pressed="true"] { border-color: var(--series-1); }
+.demo b { display: block; }
+.demo small { color: var(--text-secondary); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.verdict h2 { margin: 2px 0 6px; font-size: 24px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; border-radius: 99px; padding: 2px 10px; border: 1px solid currentColor; }
+.tone-bad { color: var(--critical); } .tone-warn { color: var(--warning); } .tone-neutral { color: var(--text-secondary); }
+.muted { color: var(--text-secondary); font-size: 13px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); margin: 0 0 10px; }
+.flag { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid var(--grid); }
+.flag:first-of-type { border-top: 0; }
+.flag .lbl { flex: none; width: 74px; font-size: 12px; font-weight: 700; }
+.sev-severe .lbl { color: var(--critical); } .sev-caution .lbl { color: var(--warning); } .sev-good .lbl { color: var(--good); }
+.cite { display: inline-block; font-size: 11px; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 4px;
+  padding: 0 4px; margin-left: 2px; color: var(--series-1); text-decoration: none; cursor: pointer; }
+.narr { line-height: 1.65; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { text-align: left; padding: 5px 6px; border-top: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; }
+tr.hl td { background: #1d2b3d; }
+code { font-size: 12px; color: var(--text-secondary); word-break: break-all; }
+.trace { list-style: none; margin: 0; padding: 0; }
+.trace li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 6px 0; border-top: 1px solid var(--grid); }
+.trace li:first-child { border-top: 0; }
+.trace .n { color: var(--text-secondary); }
+.trace .tool { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--series-1); }
+.trace .ms { color: var(--text-secondary); font-size: 12px; }
+.trace .guard { color: var(--warning); font-size: 11px; margin-left: 6px; }
+.log { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; max-height: 240px; overflow: auto; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 6px;
+  padding: 4px 8px; font-size: 12px; display: none; white-space: nowrap; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+footer { color: var(--text-secondary); font-size: 13px; padding-bottom: 40px; }
+.attr { font-weight: 600; color: var(--text-primary); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Token Coroner <span>an AI agent that autopsies Solana tokens</span></h1>
+  <p class="sub">Ask about a Solana token, or about "the newest pump.fun graduate". The agent plans its own tool calls:
+    CoinGecko on-chain endpoints (market, pools, OHLCV, trades, holders, copycat tickers), direct Solana RPC reads
+    (mint and freeze authority, Token-2022 extensions, pool vault and developer balances), and survival base rates from
+    5,417 past launchpad graduations. Every line of the dossier cites the call it came from.
+    <span class="attr">Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span>.</p>
+</header>
+<main>
+  <section class="card">
+    <form class="ask" id="askform">
+      <input id="q" placeholder="e.g. Is this new pump.fun graduate likely to survive the week?  or paste a mint address" aria-label="Question">
+      <button id="go" type="submit">Ask the agent</button>
+    </form>
+    <div class="mode" id="mode">Static demo: the live agent runs on your machine with <code>python -m coroner serve</code>. Pick a recorded dossier below.</div>
+    <div class="log" id="log" hidden></div>
+  </section>
+
+  <section class="card">
+    <h3>Recorded dossiers (real API responses, replayable offline)</h3>
+    <div class="demos" id="demos"></div>
+  </section>
+
+  <div id="dossier" hidden>
+    <div class="grid2">
+      <section class="card verdict">
+        <div class="muted" id="subject"></div>
+        <h2 id="vlabel"></h2>
+        <div id="vbadge"></div>
+        <p id="vtext"></p>
+        <p class="muted" id="vunc"></p>
+      </section>
+      <section class="card">
+        <h3>Survival base rate: still trading 7-52 days after graduation</h3>
+        <div class="legend"><span><i style="background:var(--series-1)"></i>similar graduates</span><span><i style="background:var(--neutral)"></i>all 5,417 graduates</span></div>
+        <div id="br" style="position:relative"></div>
+        <p class="muted" id="brnote"></p>
+      </section>
+    </div>
+    <div class="grid2">
+      <section class="card">
+        <h3>Agent's reading</h3>
+        <div class="narr" id="narr"></div>
+        <p class="muted" id="narrcheck"></p>
+      </section>
+      <section class="card">
+        <h3>Red flags and signals</h3>
+        <div id="flags"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h3 id="pxtitle">Price, main pool (USD)</h3>
+      <div id="px" style="position:relative"></div>
+    </section>
+    <section class="card">
+      <h3>Tool-call trace</h3>
+      <ol class="trace" id="trace"></ol>
+    </section>
+    <section class="card">
+      <h3>Facts: one source per line</h3>
+      <table><thead><tr><th>id</th><th>fact</th><th>source</th><th>fetched</th></tr></thead><tbody id="facts"></tbody></table>
+    </section>
+    <section class="card muted" id="hash"></section>
+  </div>
+</main>
+<footer>
+  <p><span class="attr">Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span> (on-chain DEX API, network <code>solana</code>).
+    On-chain reads: Solana RPC. Base rates: 5,417 Solana launchpad graduations, 16 Oct - 30 Nov 2026.</p>
+  <p>Not financial advice. Base rates describe what happened to similar past tokens; they are not a prediction for any one token.
+    Source: <a href="https://github.com/tekun/token-coroner">github.com/tekun/token-coroner</a> (MIT).</p>
+</footer>
+<div class="tip" id="tip"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pct = (x) => x == null ? "n/a" : (x * 100).toFixed(1) + "%";
+let LIVE = false;
+
+function cites(text) {
+  return esc(text).replace(/\[(F\d+)\]/g, (m, id) => `<a class="cite" data-f="${id}" href="#f-${id}">${id}</a>`);
+}
+function hlFact(id) {
+  document.querySelectorAll("tr.hl").forEach((r) => r.classList.remove("hl"));
+  const r = document.getElementById("f-" + id); if (r) { r.classList.add("hl"); }
+}
+document.addEventListener("click", (e) => { const c = e.target.closest(".cite"); if (c) hlFact(c.dataset.f); });
+
+function render(d) {
+  $("dossier").hidden = false;
+  const s = d.subject;
+  $("subject").innerHTML = `${esc(s.symbol || "?")} · <code>${esc(s.mint)}</code> · ${esc(d.generated_at)} · planner <b>${esc(d.planner)}</b>${d.replayed ? " · rebuilt offline from recorded API responses" : ""}`;
+  $("vlabel").textContent = d.verdict.label;
+  const icon = {bad: "▲", warn: "●", neutral: "◆"}[d.verdict.tone] || "◆";
+  $("vbadge").innerHTML = `<span class="badge tone-${d.verdict.tone}">${icon} ${esc(d.verdict.tone === "bad" ? "high risk" : d.verdict.tone === "warn" ? "uncertain" : "context")}</span>`;
+  $("vtext").innerHTML = cites(d.verdict.text) + d.verdict.facts.map((f) => ` <a class="cite" data-f="${f}" href="#f-${f}">${f}</a>`).join("");
+  $("vunc").textContent = d.verdict.uncertainty + " " + d.disclaimer;
+  $("narr").innerHTML = cites(d.narrative || "");
+  const nc = d.narrative_check || {};
+  $("narrcheck").textContent = nc.template ? "Offline planner: template narrative (no LLM). Citations checked." :
+    nc.ok ? "Written by Claude; every citation checked against recorded facts." : "";
+  $("flags").innerHTML = (d.flags.length ? d.flags : [{severity: "good", text: "No flags raised", facts: []}]).map((f) =>
+    `<div class="flag sev-${f.severity}"><span class="lbl">${{severe: "▲ SEVERE", caution: "● CAUTION", good: "✓ GOOD"}[f.severity]}</span>
+     <span>${esc(f.text)} ${f.facts.map((i) => `<a class="cite" data-f="${i}" href="#f-${i}">${i}</a>`).join("")}</span></div>`).join("");
+  $("trace").innerHTML = d.trace.map((t) => `<li><span class="n">${t.step}</span><span><span class="tool">${esc(t.tool)}</span>
+     <code>${esc(JSON.stringify(t.args))}</code>${t.guardrail ? '<span class="guard">guardrail</span>' : ""}<br>
+     <span class="muted">${esc(t.summary || t.error || "")}</span> ${t.facts.map((i) => `<a class="cite" data-f="${i}" href="#f-${i}">${i}</a>`).join("")}</span>
+     <span class="ms">${t.ms} ms</span></li>`).join("");
+  $("facts").innerHTML = d.facts.map((f) => `<tr id="f-${f.id}"><td>${f.id}</td><td>${esc(f.text)}</td>
+     <td>${esc(f.source.provider)}<br><code>${f.source.url ? `<a href="${esc(f.source.url)}" rel="noopener">${esc(f.source.endpoint)}</a>` : esc(f.source.endpoint)}</code></td>
+     <td class="muted">${esc(f.source.fetched_at)}</td></tr>`).join("");
+  const rc = d.receipt ? ` · devnet receipt <a href="${esc(d.receipt.explorer)}" rel="noopener">${esc(d.receipt.signature.slice(0, 16))}…</a> (memo <code>${esc(d.receipt.memo)}</code>)` : "";
+  $("hash").innerHTML = `sha256 <code>${esc(d.sha256)}</code>${rc}${d.cassette ? ` · replay offline: <code>python -m coroner ask --replay ${esc(d.cassette)}</code>` : ""} · ${esc(d.attribution)}`;
+  baseRates(d); priceChart(d);
+}
+
+function baseRates(d) {
+  const br = d.base_rates; const el = $("br");
+  if (!br) { el.innerHTML = '<p class="muted">Not computed.</p>'; return; }
+  const m = br.matched.still_trading_7d_plus, a = br.all_graduates.still_trading_7d_plus;
+  const rows = [["similar graduates", m, "var(--series-1)"], ["all graduates", a, "var(--neutral)"]];
+  const W = 460, H = 112, L = 120, R = 50, max = Math.max(0.25, ...rows.map((r) => r[1].ci95[1] || 0)) * 1.1;
+  const x = (v) => L + (W - L - R) * v / max;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Share still trading 7-52 days after graduation">`;
+  [0, max / 2, max].forEach((t) => { svg += `<line x1="${x(t)}" x2="${x(t)}" y1="8" y2="${H - 22}" stroke="var(--grid)"/><text x="${x(t)}" y="${H - 6}" text-anchor="middle">${(t * 100).toFixed(0)}%</text>`; });
+  rows.forEach(([lab, r, col], i) => {
+    const y = 16 + i * 40;
+    svg += `<text x="${L - 8}" y="${y + 13}" text-anchor="end" style="fill:var(--text-primary)">${lab}</text>`;
+    svg += `<rect class="hit" data-tip="${lab}: ${pct(r.rate)} still trading (${r.k} of ${r.n}); 95% CI ${pct(r.ci95[0])}–${pct(r.ci95[1])}" x="${L}" y="${y}" width="${Math.max(2, x(r.rate) - L)}" height="18" rx="4" fill="${col}"/>`;
+    svg += `<line x1="${x(r.ci95[0])}" x2="${x(r.ci95[1])}" y1="${y + 9}" y2="${y + 9}" stroke="var(--text-primary)" stroke-width="2"/>`;
+    svg += `<text x="${x(r.ci95[1]) + 6}" y="${y + 13}" style="fill:var(--text-primary)">${pct(r.rate)}</text>`;
+  });
+  el.innerHTML = svg + "</svg>";
+  const d7 = br.day7_after_min90_random_sample;
+  $("brnote").textContent = `Matched n=${m.n} (nearest neighbours on ${Object.keys(br.matched_on).join(", ") || "launchpad only"}); bars = rate, line = 95% interval. ` +
+    `Held >50% of graduation price after 7+ days: ${pct(br.matched.above_half_7d_plus.rate)} (n=${br.matched.above_half_7d_plus.n}). ` +
+    `Random sample minute 90 → day 7: median ${(d7.median_return * 100).toFixed(1)}% (n=${d7.n}).`;
+  hover(el);
+}
+
+function priceChart(d) {
+  const el = $("px"); const c = d.candles || [];
+  if (c.length < 2) { el.innerHTML = '<p class="muted">Fewer than two candles: too young to chart.</p>'; return; }
+  const W = 1000, H = 220, L = 84, R = 40, T = 10, B = 26;
+  const t0 = c[0][0], t1 = c[c.length - 1][0];
+  const vals = c.map((p) => p[1]); const lo = Math.min(...vals), hi = Math.max(...vals);
+  const x = (t) => L + (W - L - R) * (t - t0) / Math.max(1, t1 - t0);
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / Math.max(1e-30, hi - lo));
+  const fmt = (v) => v >= 1 ? v.toFixed(3) : v >= 0.001 ? v.toPrecision(3) : v.toExponential(2);
+  const day = (t) => new Date(t * 1000).toISOString().slice(5, 16).replace("T", " ");
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Price of the main pool over time">`;
+  [lo, (lo + hi) / 2, hi].forEach((v) => { svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">$${fmt(v)}</text>`; });
+  [t0, (t0 + t1) / 2, t1].forEach((t) => { svg += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${day(t)} UTC</text>`; });
+  svg += `<polyline fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" points="${c.map((p) => x(p[0]) + "," + y(p[1])).join(" ")}"/>`;
+  svg += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/><circle id="xd" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>`;
+  svg += `<rect id="pxhit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = svg;
+  $("pxtitle").textContent = `Price, main pool (USD, ${c.length} candles)`;
+  const s = el.querySelector("svg"), tip = $("tip");
+  $("pxhit").addEventListener("mousemove", (e) => {
+    const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(s.getScreenCTM().inverse());
+    const t = t0 + (p.x - L) / (W - L - R) * (t1 - t0);
+    let best = c[0]; for (const q of c) if (Math.abs(q[0] - t) < Math.abs(best[0] - t)) best = q;
+    for (const id of ["xh", "xd"]) $(id).setAttribute("visibility", "visible");
+    $("xh").setAttribute("x1", x(best[0])); $("xh").setAttribute("x2", x(best[0]));
+    $("xd").setAttribute("cx", x(best[0])); $("xd").setAttribute("cy", y(best[1]));
+    tip.style.display = "block"; tip.textContent = `${day(best[0])} UTC · $${fmt(best[1])}`;
+    tip.style.left = (e.pageX + 12) + "px"; tip.style.top = (e.pageY - 28) + "px";
+  });
+  $("pxhit").addEventListener("mouseleave", () => { tip.style.display = "none"; for (const id of ["xh", "xd"]) $(id).setAttribute("visibility", "hidden"); });
+}
+
+function hover(root) {
+  const tip = $("tip");
+  root.querySelectorAll(".hit").forEach((r) => {
+    r.addEventListener("mousemove", (e) => { tip.style.display = "block"; tip.textContent = r.dataset.tip; tip.style.left = (e.pageX + 12) + "px"; tip.style.top = (e.pageY - 28) + "px"; });
+    r.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+
+async function loadDemo(e, btn) {
+  document.querySelectorAll(".demo").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+  const d = await (await fetch(`data/dossiers/${e.mint}.json`)).json();
+  render(d);
+  history.replaceState(null, "", "#" + e.mint);
+}
+
+async function init() {
+  const idx = await (await fetch("data/index.json")).json();
+  $("demos").innerHTML = "";
+  idx.forEach((e, i) => {
+    const b = document.createElement("button"); b.className = "demo"; b.type = "button";
+    b.innerHTML = `<b>${esc(e.symbol || e.mint.slice(0, 6))}</b><span class="tone-${e.tone}">${esc(e.verdict)}</span><small>${esc(e.question)}</small>`;
+    b.onclick = () => loadDemo(e, b); $("demos").appendChild(b);
+  });
+  const want = location.hash.slice(1); const pick = idx.findIndex((e) => e.mint === want);
+  const btns = document.querySelectorAll(".demo"); if (btns.length) loadDemo(idx[Math.max(0, pick)], btns[Math.max(0, pick)]);
+  try {
+    const h = await (await fetch("/api/health")).json();
+    if (h.live) { LIVE = true; $("mode").textContent = `Live agent on this machine · planner: ${h.planner} · CoinGecko API: ${h.coingecko}. A dossier takes 30 s to 3 min on the free API (rate limits).`; }
+  } catch (_) { /* static hosting */ }
+  $("go").disabled = !LIVE;
+}
+
+$("askform").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); if (!LIVE) return;
+  const q = $("q").value.trim(); if (!q) return;
+  $("go").disabled = true; $("log").hidden = false; $("log").textContent = "Planning…";
+  const r = await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})})).json();
+  const poll = async () => {
+    const j = await (await fetch("/api/job/" + r.job)).json();
+    $("log").textContent = j.log.join("\n");
+    if (j.status === "running") return setTimeout(poll, 1500);
+    $("go").disabled = false;
+    if (j.dossier && !j.dossier.error) render(j.dossier); else $("log").textContent += "\n" + (j.dossier?.error || "failed");
+  };
+  poll();
+});
+init();
+</script>
+</body>
+</html>

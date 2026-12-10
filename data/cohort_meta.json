@@ -1,0 +1,26 @@
+{
+ "built_from": [
+  "memelaunch_v1 (LaunchLens, CC BY 4.0)",
+  "CoinGecko /tokens/multi snapshots 2 Dec and 7 Dec 2026",
+  "Graveyard after90 sample (CoinGecko OHLCV)"
+ ],
+ "n": 5417,
+ "grad_range": [
+  "2026-10-16",
+  "2026-11-30"
+ ],
+ "snapshot_dec7_utc": "2026-12-07T14:00Z",
+ "day7_from_min90_random_sample": {
+  "n": 65,
+  "median_return": -0.4653,
+  "share_above_minus50": 0.5231,
+  "share_below_minus90": 0.1692
+ },
+ "overall": {
+  "alive_dec7": 0.0796,
+  "survived_1h": 0.2971,
+  "survived_24h": 0.1412,
+  "survived_24h_n": 262,
+  "above_half_dec2": 0.0173
+ }
+}

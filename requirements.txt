@@ -1,0 +1,4 @@
+# The core agent, web UI, MCP server and tests run on the Python 3.10+ standard library.
+# Optional extras:
+anthropic>=1.0      # Claude planner (only used when ANTHROPIC_API_KEY is set)
+solders>=0.20       # pool-vault/developer balance fallback (PDA derivation) and devnet receipts

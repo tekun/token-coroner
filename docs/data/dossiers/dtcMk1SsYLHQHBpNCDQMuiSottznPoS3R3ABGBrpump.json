@@ -1,0 +1,1504 @@
+{
+ "schema": "token-coroner/dossier@1",
+ "question": "Is dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump likely to survive the week?",
+ "subject": {
+  "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+  "symbol": "AU79",
+  "name": "UNITED GOLD RESERVE",
+  "pool": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+  "dex": "pumpswap"
+ },
+ "generated_at": "2026-12-10 09:08 UTC",
+ "planner": "offline",
+ "verdict": {
+  "label": "Already dead",
+  "tone": "bad",
+  "text": "No trades for 3.6 h and the price or liquidity has collapsed: this token has, in effect, already stopped trading. For reference, only 17.0% of similar graduates were still trading 7+ days later (n=400). 4 caution flag(s) below.",
+  "facts": [
+   "F35",
+   "F17",
+   "F22",
+   "F23"
+  ],
+  "uncertainty": "Base rates come from Oct-Nov 2026 graduations and nearest-neighbour matching on three features; market regimes change. Wide intervals mean little evidence."
+ },
+ "flags": [
+  {
+   "severity": "severe",
+   "text": "No trades for 3.6 h on a pool under two days old: the market looks abandoned",
+   "facts": [
+    "F23"
+   ]
+  },
+  {
+   "severity": "severe",
+   "text": "Price has collapsed 100.0% from its high",
+   "facts": [
+    "F22"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Thin liquidity ($1.1k): small sells move the price a lot",
+   "facts": [
+    "F17"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Recent selling outweighs buying ($71.58 vs $3.74)",
+   "facts": [
+    "F25"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "No website or social links",
+   "facts": [
+    "F13"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Copycat risk: 16 other token(s) use this ticker and one has deeper liquidity - check you have the right mint",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "severity": "good",
+   "text": "Mint and freeze authority revoked, no risky Token-2022 extensions",
+   "facts": [
+    "F29",
+    "F30"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "key": "price_usd",
+   "text": "Price $1.1e-06 per token",
+   "value": 1.095472248e-06,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F2",
+   "key": "fdv_usd",
+   "text": "Fully diluted value $1.1k",
+   "value": 1095.4703755541,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F3",
+   "key": "liquidity_total_usd",
+   "text": "Liquidity across all pools $106.83",
+   "value": 106.83126216264282,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F4",
+   "key": "volume_24h_usd",
+   "text": "24h trading volume $111.9k",
+   "value": 111930.373690075,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F5",
+   "key": "coingecko_coin_id",
+   "text": "Listed as a CoinGecko coin: no (DEX-only token)",
+   "value": null,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F6",
+   "key": "ticker_clones",
+   "text": "16 other Solana token(s) in CoinGecko search results also trade as 'AU79'; the most liquid is 56vubg.. ($32.18M), not this one",
+   "value": {
+    "others": 16,
+    "is_most_liquid": false,
+    "top_other": "56vubgdGcnJp8x9Zof1m6NdFdoEFmMAo29EuCfsXVrHn"
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/search/pools",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F7",
+   "key": "holders",
+   "text": "253 holders (CoinGecko, updated 2026-12-10T08:56)",
+   "value": 253,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F8",
+   "key": "top10_pct",
+   "text": "Top 10 holders own 100.0% of supply (CoinGecko, may include pool vaults)",
+   "value": 99.9995,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F9",
+   "key": "cg_mint_authority",
+   "text": "Mint authority (CoinGecko view): no",
+   "value": "no",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F10",
+   "key": "cg_freeze_authority",
+   "text": "Freeze authority (CoinGecko view): no",
+   "value": "no",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F11",
+   "key": "gt_score",
+   "text": "GeckoTerminal trust score 59/100",
+   "value": 59.064935064935064,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F12",
+   "key": "dev_holding_pct",
+   "text": "Developer wallet holds 0.0% of supply",
+   "value": 0.0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F13",
+   "key": "socials",
+   "text": "Social links listed: 0",
+   "value": 0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F14",
+   "key": "graduated_at",
+   "text": "Graduated from its launchpad at 2026-12-09 05:11 UTC (28.0 h ago)",
+   "value": 1796793086.0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F15",
+   "key": "main_pool",
+   "text": "Main pool AU79 / SOL on pumpswap (2 pool(s) in total)",
+   "value": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F16",
+   "key": "pool_age_h",
+   "text": "Main pool created 2026-12-09 05:11 UTC (28.0 h ago)",
+   "value": 27.957069887916248,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F17",
+   "key": "pool_liquidity_usd",
+   "text": "Main pool liquidity $1.1k",
+   "value": 1095.8777,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F18",
+   "key": "txns_24h",
+   "text": "24h: 29,067 buys / 6,771 sells from 2,474 buyers and 2,308 sellers",
+   "value": {
+    "buys": 29067,
+    "sells": 6771,
+    "buyers": 2474,
+    "sellers": 2308
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F19",
+   "key": "txns_1h",
+   "text": "Last hour: 0 buys / 0 sells",
+   "value": {
+    "buys": 0,
+    "sells": 0
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F20",
+   "key": "change_24h",
+   "text": "Price change 24h -100.0%",
+   "value": -100.0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F21",
+   "key": "change_since_first_candle",
+   "text": "Price -100.0% since the first 5-minute candle 2026-12-09 05:10 UTC (164 candles over 24.2 h)",
+   "value": -0.9999982096634257,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F22",
+   "key": "drawdown_from_high",
+   "text": "Last close is -100.0% from the highest 5-minute high",
+   "value": -0.9999989200459652,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F23",
+   "key": "last_candle_age_h",
+   "text": "Last traded 5-minute candle ended 3.6 h ago",
+   "value": 3.6476254434718025,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F24",
+   "key": "ret_1h",
+   "text": "Price one hour after graduation was +19.6% vs the graduation price",
+   "value": 0.19561465792935295,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F25",
+   "key": "trades_sample",
+   "text": "Last 300 trades: 5 buys ($3.74) / 295 sells ($71.58) from 93 wallets",
+   "value": {
+    "n": 300,
+    "buys": 5,
+    "sells": 295,
+    "buy_usd": 3.7374644727035484,
+    "sell_usd": 71.57744409173269,
+    "wallets": 93
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F26",
+   "key": "top_trader_share",
+   "text": "Busiest wallet accounts for 13.8% of that volume",
+   "value": 0.1382917852722359,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F27",
+   "key": "last_trade_age_min",
+   "text": "Last trade 221 min ago",
+   "value": 221.3408599416415,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F28",
+   "key": "token_program",
+   "text": "Token program: token-2022 with extensions metadataPointer, tokenMetadata",
+   "value": "token-2022",
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,901)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F29",
+   "key": "mint_authority",
+   "text": "Mint authority: revoked (no new tokens can be minted)",
+   "value": null,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,901)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F30",
+   "key": "freeze_authority",
+   "text": "Freeze authority: revoked",
+   "value": null,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,901)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F31",
+   "key": "supply",
+   "text": "On-chain supply 999,998,290 tokens (6 decimals)",
+   "value": 999998290.349289,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,901)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F32",
+   "key": "pool_vault_share",
+   "text": "Main pool vault holds 99.0% of supply (myeRGk2V8a6Si5jdpYX6gaMLhS9yWVUN1pakmLEFj2c)",
+   "value": 0.9895796195748162,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getTokenAccountBalance (slot 479,743,925)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F33",
+   "key": "dev_wallet_share_onchain",
+   "text": "Developer wallet 3s2HtG.. holds 0.0% of supply on-chain right now",
+   "value": 0.0,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getTokenAccountBalance (slot 479,743,925)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F34",
+   "key": "top10_wallets_share",
+   "text": "Top 10 holders excluding the pool vault: about 1.0% (CoinGecko top-10 share minus on-chain vault balance)",
+   "value": 0.010415380425183751,
+   "source": {
+    "provider": "CoinGecko + Solana RPC",
+    "endpoint": "getTokenAccountBalance (slot 479,743,925)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F35",
+   "key": "base_still_trading",
+   "text": "Of 400 similar past graduates, 17.0% were still trading 7-52 days later (95% CI 13.6%-21.0%); all graduates: 8.0%",
+   "value": {
+    "rate": 0.17,
+    "k": 68,
+    "n": 400,
+    "ci95": [
+     0.13636842234813634,
+     0.20990992044765294
+    ],
+    "all_rate": 0.07960867063111453
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F36",
+   "key": "base_above_half",
+   "text": "3.1% of them held more than half their graduation price after 7+ days (n=360)",
+   "value": {
+    "rate": 0.030555555555555555,
+    "k": 11,
+    "n": 360,
+    "ci95": [
+     0.017145635257466024,
+     0.053878678619781656
+    ]
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F37",
+   "key": "base_above_half_1h",
+   "text": "100.0% were above half their graduation price one hour in (n=400)",
+   "value": {
+    "rate": 1.0,
+    "k": 400,
+    "n": 400,
+    "ci95": [
+     0.9904873594003194,
+     1.0
+    ]
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F38",
+   "key": "base_day7",
+   "text": "Random sample, minute 90 -> day 7: median -46.5%, 52.3% above -50% (n=65)",
+   "value": {
+    "n": 65,
+    "median_return": -0.4653,
+    "share_above_minus50": 0.5231,
+    "share_below_minus90": 0.1692
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "Graveyard after90 sample (CoinGecko OHLCV)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  }
+ ],
+ "narrative": "The main pool is 28.0 hours old with $1.1k of liquidity. [F16][F17] Since its first candle the price moved -100.0%, and it sits 100.0% below its high. [F21][F22] On-chain, mint and freeze authority are revoked. [F29][F30] No trades for 3.6 h and the price or liquidity has collapsed: this token has, in effect, already stopped trading. [F35][F17][F22][F23] In a random sample of earlier graduates, the typical token lost about half its minute-90 price by day 7. [F38] The agent raised 2 severe and 4 caution flag(s). [F6][F13][F17][F22][F23][F25]",
+ "narrative_check": {
+  "ok": true,
+  "template": true
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "token_market",
+   "args": {
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "summary": "AU79: price $1.1e-06, FDV $1.1k, liquidity $106.83, 24h vol $111.9k",
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "ticker_clones",
+   "args": {
+    "symbol": "AU79",
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F6"
+   ],
+   "summary": "16 other Solana token(s) in CoinGecko search results also trade as 'AU79'; the most liquid is 56vubg.. ($32.18M), not this one",
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "token_info",
+   "args": {
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ],
+   "summary": "253 holders, top10 99.9995%, mint auth no, freeze auth no",
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "token_pools",
+   "args": {
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "summary": "main pool BBnUJ2.. on pumpswap, age 28.0 h, liquidity $1.1k",
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "price_history",
+   "args": {
+    "pool": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi"
+   },
+   "ms": 0,
+   "facts": [
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+   ],
+   "summary": "5-minute: -100.0% since first candle, -100.0% from high, last trade candle 3.6 h ago",
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "recent_trades",
+   "args": {
+    "pool": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi"
+   },
+   "ms": 1,
+   "facts": [
+    "F25",
+    "F26",
+    "F27"
+   ],
+   "summary": "300 trades, 5/295 buys/sells, 93 wallets, top wallet 13.8% of volume",
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "solana_mint_account",
+   "args": {
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F28",
+    "F29",
+    "F30",
+    "F31"
+   ],
+   "summary": "token-2022, mint auth revoked, freeze auth revoked",
+   "error": null
+  },
+  {
+   "step": 8,
+   "tool": "solana_largest_accounts",
+   "args": {
+    "mint": "dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump",
+    "pool": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi"
+   },
+   "ms": 0,
+   "facts": [
+    "F32",
+    "F33",
+    "F34"
+   ],
+   "summary": "pool_vault_share 99.0%, dev_wallet_share 0.0%, top10_wallets_share_approx 1.0%",
+   "error": null
+  },
+  {
+   "step": 9,
+   "tool": "survival_base_rates",
+   "args": {
+    "top10_pct": 1.04,
+    "launchpad": "pump.fun",
+    "above_half_at_1h": true
+   },
+   "ms": 15,
+   "facts": [
+    "F35",
+    "F36",
+    "F37",
+    "F38"
+   ],
+   "summary": "400 similar graduates: 17.0% still trading 7d+ (all: 8.0%)",
+   "error": null
+  }
+ ],
+ "candles": [
+  [
+   1796793000,
+   0.6102035983262427
+  ],
+  [
+   1796793300,
+   0.6164747912417934
+  ],
+  [
+   1796793600,
+   0.626933087060333
+  ],
+  [
+   1796793900,
+   0.6287017120215421
+  ],
+  [
+   1796794200,
+   0.6324660611672506
+  ],
+  [
+   1796794500,
+   0.6332894154370279
+  ],
+  [
+   1796794800,
+   0.7151019054550279
+  ],
+  [
+   1796795100,
+   0.7170266406305896
+  ],
+  [
+   1796795400,
+   0.7182555655461765
+  ],
+  [
+   1796795700,
+   0.7219494103727153
+  ],
+  [
+   1796796000,
+   0.7242109037623596
+  ],
+  [
+   1796796300,
+   0.7281966200575825
+  ],
+  [
+   1796796600,
+   0.7315734350670677
+  ],
+  [
+   1796796900,
+   0.7329902402933485
+  ],
+  [
+   1796797200,
+   0.7338424748504956
+  ],
+  [
+   1796797500,
+   0.7364086389698814
+  ],
+  [
+   1796797800,
+   0.7357312100312107
+  ],
+  [
+   1796798100,
+   0.7367068187183882
+  ],
+  [
+   1796798400,
+   0.7377345741705196
+  ],
+  [
+   1796798700,
+   0.7395836179382704
+  ],
+  [
+   1796799000,
+   0.7444855770240352
+  ],
+  [
+   1796799300,
+   0.7443204385125943
+  ],
+  [
+   1796799600,
+   0.7471920790039945
+  ],
+  [
+   1796799900,
+   0.7603011856513908
+  ],
+  [
+   1796800200,
+   0.7605305164760414
+  ],
+  [
+   1796800500,
+   0.7618073565736663
+  ],
+  [
+   1796800800,
+   0.7650234217520924
+  ],
+  [
+   1796801100,
+   0.766334178483951
+  ],
+  [
+   1796801400,
+   0.7678437002972698
+  ],
+  [
+   1796801700,
+   0.7701999382796839
+  ],
+  [
+   1796802000,
+   0.7722436650051685
+  ],
+  [
+   1796802300,
+   0.773637947267266
+  ],
+  [
+   1796802600,
+   0.7764597834809277
+  ],
+  [
+   1796802900,
+   0.7774848560478828
+  ],
+  [
+   1796803200,
+   0.7775651397107628
+  ],
+  [
+   1796803500,
+   0.7796293820517887
+  ],
+  [
+   1796803800,
+   0.7805043264750943
+  ],
+  [
+   1796804100,
+   0.7842915431801833
+  ],
+  [
+   1796804400,
+   0.7850744184639011
+  ],
+  [
+   1796804700,
+   0.7855560070006627
+  ],
+  [
+   1796805000,
+   0.7914318982205653
+  ],
+  [
+   1796805300,
+   0.7949903099669295
+  ],
+  [
+   1796805600,
+   0.7971689890042091
+  ],
+  [
+   1796805900,
+   0.7993966277366895
+  ],
+  [
+   1796806200,
+   0.8013924506245584
+  ],
+  [
+   1796806500,
+   0.8037469251255341
+  ],
+  [
+   1796806800,
+   0.8073913288760163
+  ],
+  [
+   1796807100,
+   0.8080073337630449
+  ],
+  [
+   1796807400,
+   0.8096856954578512
+  ],
+  [
+   1796807700,
+   0.8115010028227738
+  ],
+  [
+   1796808000,
+   0.8117409411993418
+  ],
+  [
+   1796808300,
+   0.8131616506996696
+  ],
+  [
+   1796808600,
+   0.8152299775708588
+  ],
+  [
+   1796808900,
+   0.8177710548927176
+  ],
+  [
+   1796809200,
+   0.8192040843892177
+  ],
+  [
+   1796809500,
+   0.8205970254270877
+  ],
+  [
+   1796809800,
+   0.8175534958046555
+  ],
+  [
+   1796810100,
+   0.825407474625433
+  ],
+  [
+   1796810400,
+   0.8306044810960134
+  ],
+  [
+   1796810700,
+   0.8315077093555513
+  ],
+  [
+   1796811000,
+   0.8327811665478543
+  ],
+  [
+   1796811300,
+   0.8364017208217379
+  ],
+  [
+   1796811600,
+   0.8399030778515645
+  ],
+  [
+   1796811900,
+   0.8442558617187815
+  ],
+  [
+   1796812200,
+   0.8456238584966963
+  ],
+  [
+   1796812500,
+   0.8467242819745384
+  ],
+  [
+   1796812800,
+   0.8469808928439746
+  ],
+  [
+   1796813100,
+   0.8496270196948772
+  ],
+  [
+   1796813400,
+   0.8476414346197895
+  ],
+  [
+   1796813700,
+   0.8546167966489961
+  ],
+  [
+   1796814000,
+   0.8574230129569685
+  ],
+  [
+   1796814300,
+   0.8584622048784833
+  ],
+  [
+   1796814600,
+   0.8595600092056703
+  ],
+  [
+   1796814900,
+   0.8618853101898588
+  ],
+  [
+   1796815200,
+   0.8606939535394302
+  ],
+  [
+   1796815500,
+   0.8715445063044472
+  ],
+  [
+   1796815800,
+   0.8756302695894853
+  ],
+  [
+   1796816100,
+   0.876683758525999
+  ],
+  [
+   1796816400,
+   0.876571562412959
+  ],
+  [
+   1796816700,
+   0.879063179349997
+  ],
+  [
+   1796817000,
+   0.8757151699446813
+  ],
+  [
+   1796817300,
+   0.8814780376374594
+  ],
+  [
+   1796817600,
+   0.8845838882837372
+  ],
+  [
+   1796817900,
+   0.8857118083036076
+  ],
+  [
+   1796818200,
+   0.8910891756881413
+  ],
+  [
+   1796818500,
+   0.8952130978277681
+  ],
+  [
+   1796818800,
+   0.8926606072671697
+  ],
+  [
+   1796819100,
+   0.8995703178888665
+  ],
+  [
+   1796819400,
+   0.9038191068973451
+  ],
+  [
+   1796819700,
+   0.9132009995148787
+  ],
+  [
+   1796820000,
+   0.9191776366660722
+  ],
+  [
+   1796820300,
+   0.9224823774667333
+  ],
+  [
+   1796820600,
+   0.915565163615747
+  ],
+  [
+   1796820900,
+   0.9241595736707263
+  ],
+  [
+   1796821200,
+   0.9268401117535683
+  ],
+  [
+   1796821500,
+   0.9298745432982588
+  ],
+  [
+   1796821800,
+   0.9325307988491429
+  ],
+  [
+   1796822100,
+   0.9358891954719074
+  ],
+  [
+   1796822400,
+   0.9363918556943075
+  ],
+  [
+   1796822700,
+   0.9461028628934786
+  ],
+  [
+   1796823000,
+   0.9467982351819655
+  ],
+  [
+   1796823300,
+   0.9512086547121453
+  ],
+  [
+   1796823600,
+   0.95278780838701
+  ],
+  [
+   1796823900,
+   0.9533452516990144
+  ],
+  [
+   1796824200,
+   0.9486666162920545
+  ],
+  [
+   1796824500,
+   0.9550201667454198
+  ],
+  [
+   1796824800,
+   0.9596304500285096
+  ],
+  [
+   1796825100,
+   0.9601373646544659
+  ],
+  [
+   1796825400,
+   0.9626250269301387
+  ],
+  [
+   1796825700,
+   0.9627027481190944
+  ],
+  [
+   1796826000,
+   0.9623863322146545
+  ],
+  [
+   1796826300,
+   0.9632032592673166
+  ],
+  [
+   1796826600,
+   0.968517299223264
+  ],
+  [
+   1796826900,
+   0.9721814552691141
+  ],
+  [
+   1796827200,
+   0.975108690155671
+  ],
+  [
+   1796827500,
+   0.9871725190398298
+  ],
+  [
+   1796827800,
+   0.9897889584525571
+  ],
+  [
+   1796828100,
+   0.9870953910014101
+  ],
+  [
+   1796828400,
+   0.9870784444493751
+  ],
+  [
+   1796828700,
+   0.9932097751414026
+  ],
+  [
+   1796829000,
+   0.9868864466607106
+  ],
+  [
+   1796829300,
+   0.9849525754450517
+  ],
+  [
+   1796829600,
+   0.9884445273962716
+  ],
+  [
+   1796829900,
+   0.9912395256473493
+  ],
+  [
+   1796830200,
+   0.9915817204476057
+  ],
+  [
+   1796830500,
+   0.9945614663944553
+  ],
+  [
+   1796830800,
+   0.9964086267873234
+  ],
+  [
+   1796831100,
+   0.9983402877193763
+  ],
+  [
+   1796831400,
+   1.0015862965175781
+  ],
+  [
+   1796831700,
+   1.001404219206952
+  ],
+  [
+   1796832000,
+   0.9954111583275246
+  ],
+  [
+   1796832300,
+   0.9977362587414341
+  ],
+  [
+   1796832600,
+   0.9998057080340137
+  ],
+  [
+   1796832900,
+   1.0014947304700765
+  ],
+  [
+   1796833200,
+   1.001623517875974
+  ],
+  [
+   1796833500,
+   1.0006942523910587
+  ],
+  [
+   1796833800,
+   1.0014350288059601
+  ],
+  [
+   1796834100,
+   1.002635926131798
+  ],
+  [
+   1796834400,
+   1.0038541454350305
+  ],
+  [
+   1796834700,
+   1.0055039510889427
+  ],
+  [
+   1796835000,
+   1.004748024098393
+  ],
+  [
+   1796835300,
+   1.00264385528011
+  ],
+  [
+   1796835600,
+   1.0063090733332825
+  ],
+  [
+   1796835900,
+   1.0003562061675
+  ],
+  [
+   1796836200,
+   1.0095530790483538
+  ],
+  [
+   1796836500,
+   1.0072730521133044
+  ],
+  [
+   1796836800,
+   1.0066736402693557
+  ],
+  [
+   1796837100,
+   1.005895322294273
+  ],
+  [
+   1796837400,
+   1.0043076408981808
+  ],
+  [
+   1796837700,
+   1.0064111770528903
+  ],
+  [
+   1796838000,
+   1.007655631762449
+  ],
+  [
+   1796838300,
+   1.0097028770625311
+  ],
+  [
+   1796838600,
+   1.0080522306140243
+  ],
+  [
+   1796838900,
+   1.0114623986791194
+  ],
+  [
+   1796839200,
+   1.131506155909183e-06
+  ],
+  [
+   1796840100,
+   1.1102023223547996e-06
+  ],
+  [
+   1796841000,
+   1.1209616699214388e-06
+  ],
+  [
+   1796841600,
+   1.0999171672484385e-06
+  ],
+  [
+   1796856000,
+   1.13297092552485e-06
+  ],
+  [
+   1796857800,
+   1.1302952093168694e-06
+  ],
+  [
+   1796862000,
+   1.130513398623456e-06
+  ],
+  [
+   1796865300,
+   1.1144685720058225e-06
+  ],
+  [
+   1796867400,
+   1.087231861554433e-06
+  ],
+  [
+   1796880300,
+   1.0954722484289695e-06
+  ]
+ ],
+ "base_rates": {
+  "matched_on": {
+   "top10_pct": 1.04,
+   "launchpad": "pump.fun",
+   "above_half_at_1h": true
+  },
+  "n_matched": 400,
+  "matched": {
+   "still_trading_7d_plus": {
+    "rate": 0.17,
+    "k": 68,
+    "n": 400,
+    "ci95": [
+     0.13636842234813634,
+     0.20990992044765294
+    ]
+   },
+   "above_half_7d_plus": {
+    "rate": 0.030555555555555555,
+    "k": 11,
+    "n": 360,
+    "ci95": [
+     0.017145635257466024,
+     0.053878678619781656
+    ]
+   },
+   "above_half_1h": {
+    "rate": 1.0,
+    "k": 400,
+    "n": 400,
+    "ci95": [
+     0.9904873594003194,
+     1.0
+    ]
+   },
+   "above_half_24h": {
+    "rate": 0.3157894736842105,
+    "k": 6,
+    "n": 19,
+    "ci95": [
+     0.15364171004428598,
+     0.5398998982493537
+    ]
+   },
+   "median_age_days": 36.0
+  },
+  "all_graduates": {
+   "still_trading_7d_plus": {
+    "rate": 0.07960867063111453,
+    "k": 415,
+    "n": 5213,
+    "ci95": [
+     0.07256626496027135,
+     0.08727021541130059
+    ]
+   },
+   "above_half_7d_plus": {
+    "rate": 0.01727726894254788,
+    "k": 83,
+    "n": 4804,
+    "ci95": [
+     0.013959563303719325,
+     0.021366392526439477
+    ]
+   },
+   "above_half_1h": {
+    "rate": 0.2971307529366455,
+    "k": 1543,
+    "n": 5193,
+    "ci95": [
+     0.28485478380657603,
+     0.3097066513543495
+    ]
+   },
+   "above_half_24h": {
+    "rate": 0.14122137404580154,
+    "k": 37,
+    "n": 262,
+    "ci95": [
+     0.10422266672594346,
+     0.18858929347893041
+    ]
+   },
+   "median_age_days": 33.0
+  },
+  "day7_after_min90_random_sample": {
+   "n": 65,
+   "median_return": -0.4653,
+   "share_above_minus50": 0.5231,
+   "share_below_minus90": 0.1692
+  },
+  "notes": [
+   "conditioned on the first-hour outcome (above/below -50% one hour after graduation)",
+   "cohort: 5417 Solana launchpad graduations 2026-10-16..2026-11-30",
+   "'still trading' = at least $100 of 24h volume in the CoinGecko snapshot of 7 Dec 2026 (token ages 7-52 days)",
+   "'above half' = price at the 2 Dec 2026 CoinGecko snapshot above 50% of the graduation price (tokens at least 7 days old; tokens with no price count as not above)"
+  ]
+ },
+ "seconds": 0.0,
+ "attribution": "Data by CoinGecko (https://www.coingecko.com). On-chain reads: Solana RPC.",
+ "disclaimer": "Not financial advice. Base rates describe what happened to similar past tokens; they are not a prediction for this one. Data by CoinGecko; on-chain reads from Solana RPC.",
+ "sha256": "4cca406f5d8a1799bae791a571032fb00225d2c663b9e31d8f67ed985ef74bb5",
+ "api_mode": "public",
+ "replayed": true,
+ "cassette": "cassettes/dtcMk1SsYLHQHBpNCDQMuiSottznPoS3R3ABGBrpump.json.gz"
+}

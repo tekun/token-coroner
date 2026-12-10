@@ -1,0 +1,794 @@
+{
+ "schema": "token-coroner/dossier@1",
+ "question": "Is J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump a rug? It graduated minutes ago.",
+ "subject": {
+  "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+  "symbol": "HNR",
+  "name": "Hugs Not Rugs",
+  "pool": "6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+  "dex": "pumpswap"
+ },
+ "generated_at": "2026-12-10 09:08 UTC",
+ "planner": "offline",
+ "verdict": {
+  "label": "High risk",
+  "tone": "bad",
+  "text": "2 structural red flag(s) found. Even before them, only 7.5% of similar graduates were still trading a week or more later (n=398). 4 caution flag(s) below.",
+  "facts": [
+   "F31"
+  ],
+  "uncertainty": "Base rates come from Oct-Nov 2026 graduations and nearest-neighbour matching on three features; market regimes change. Wide intervals mean little evidence."
+ },
+ "flags": [
+  {
+   "severity": "severe",
+   "text": "Price has collapsed 96.8% from its high",
+   "facts": [
+    "F20"
+   ]
+  },
+  {
+   "severity": "severe",
+   "text": "Main pool liquidity only $24.37",
+   "facts": [
+    "F15"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "No website or social links",
+   "facts": [
+    "F11"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Copycat risk: 9 other token(s) use this ticker and one has deeper liquidity - check you have the right mint",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Low GeckoTerminal trust score (14/100)",
+   "facts": [
+    "F9"
+   ]
+  },
+  {
+   "severity": "caution",
+   "text": "Pool is only 6 minutes old: very little evidence yet",
+   "facts": [
+    "F14"
+   ]
+  },
+  {
+   "severity": "good",
+   "text": "Mint and freeze authority revoked, no risky Token-2022 extensions",
+   "facts": [
+    "F26",
+    "F27"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "key": "price_usd",
+   "text": "Price $5.65e-08 per token",
+   "value": 5.645456475e-08,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F2",
+   "key": "fdv_usd",
+   "text": "Fully diluted value $112.91",
+   "value": 112.9091295013,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F3",
+   "key": "liquidity_total_usd",
+   "text": "Liquidity across all pools $107.16",
+   "value": 107.1636227797875,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F4",
+   "key": "volume_24h_usd",
+   "text": "24h trading volume $227.65",
+   "value": 227.6518608196,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F5",
+   "key": "coingecko_coin_id",
+   "text": "Listed as a CoinGecko coin: no (DEX-only token)",
+   "value": null,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F6",
+   "key": "ticker_clones",
+   "text": "9 other Solana token(s) in CoinGecko search results also trade as 'HNR'; the most liquid is 7fcrG7.. ($10.1k), not this one",
+   "value": {
+    "others": 9,
+    "is_most_liquid": false,
+    "top_other": "7fcrG7PNGaTV5QGvrQG5eRnRvBVuXBAhEQFC4YBapump"
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/search/pools",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F7",
+   "key": "cg_mint_authority",
+   "text": "Mint authority (CoinGecko view): no",
+   "value": "no",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F8",
+   "key": "cg_freeze_authority",
+   "text": "Freeze authority (CoinGecko view): no",
+   "value": "no",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F9",
+   "key": "gt_score",
+   "text": "GeckoTerminal trust score 14/100",
+   "value": 13.636363636363635,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F10",
+   "key": "dev_holding_pct",
+   "text": "Developer wallet holds 56.1% of supply",
+   "value": 56.1,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F11",
+   "key": "socials",
+   "text": "Social links listed: 0",
+   "value": 0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F12",
+   "key": "graduated_at",
+   "text": "Graduated from its launchpad at 2026-12-10 09:03 UTC (0.1 h ago)",
+   "value": 1796893388.0,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/info",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F13",
+   "key": "main_pool",
+   "text": "Main pool HNR / SOL on pumpswap (2 pool(s) in total)",
+   "value": "6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F14",
+   "key": "pool_age_h",
+   "text": "Main pool created 2026-12-10 09:03 UTC (0.1 h ago)",
+   "value": 0.09179627259572347,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F15",
+   "key": "pool_liquidity_usd",
+   "text": "Main pool liquidity $24.37",
+   "value": 24.3747,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F16",
+   "key": "txns_24h",
+   "text": "24h: 16 buys / 4 sells from 23 buyers and 11 sellers",
+   "value": {
+    "buys": 16,
+    "sells": 4,
+    "buyers": 23,
+    "sellers": 11
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F17",
+   "key": "txns_1h",
+   "text": "Last hour: 28 buys / 14 sells",
+   "value": {
+    "buys": 28,
+    "sells": 14
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F18",
+   "key": "change_24h",
+   "text": "Price change 24h -13.8%",
+   "value": -13.76,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/tokens/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump/pools",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F19",
+   "key": "change_since_first_candle",
+   "text": "Price -95.6% since the first 5-minute candle 2026-12-10 09:00 UTC (1 candles over 0.0 h)",
+   "value": -0.9558692900337237,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F20",
+   "key": "drawdown_from_high",
+   "text": "Last close is -96.8% from the highest 5-minute high",
+   "value": -0.9676956218893177,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F21",
+   "key": "last_candle_age_h",
+   "text": "Last traded 5-minute candle ended 0.1 h ago",
+   "value": 0.06040738370683458,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/ohlcv/minute",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F22",
+   "key": "trades_sample",
+   "text": "Last 57 trades: 37 buys ($22.86) / 20 sells ($32.86) from 30 wallets",
+   "value": {
+    "n": 57,
+    "buys": 37,
+    "sells": 20,
+    "buy_usd": 22.86351531137163,
+    "sell_usd": 32.855193487180344,
+    "wallets": 30
+   },
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F23",
+   "key": "top_trader_share",
+   "text": "Busiest wallet accounts for 28.2% of that volume",
+   "value": 0.2815178574400665,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F24",
+   "key": "last_trade_age_min",
+   "text": "Last trade 3 min ago",
+   "value": 3.474443022410075,
+   "source": {
+    "provider": "CoinGecko",
+    "endpoint": "/onchain/networks/solana/pools/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374/trades",
+    "url": "https://www.coingecko.com/en/solana/pool/6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374",
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F25",
+   "key": "token_program",
+   "text": "Token program: token-2022 with extensions metadataPointer, tokenMetadata",
+   "value": "token-2022",
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,668)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F26",
+   "key": "mint_authority",
+   "text": "Mint authority: revoked (no new tokens can be minted)",
+   "value": null,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,668)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F27",
+   "key": "freeze_authority",
+   "text": "Freeze authority: revoked",
+   "value": null,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,668)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F28",
+   "key": "supply",
+   "text": "On-chain supply 2,000,000,000 tokens (6 decimals)",
+   "value": 2000000000.0,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getAccountInfo (slot 479,743,668)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F29",
+   "key": "pool_vault_share",
+   "text": "Main pool vault holds 41.8% of supply (8y7otdQBTgFjo2JjCN7CHoG5hvwjWYgmcxvqW6frGbR1)",
+   "value": 0.41840923711683203,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getTokenAccountBalance (slot 479,743,694)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F30",
+   "key": "dev_wallet_share_onchain",
+   "text": "Developer wallet 3mMtwd.. holds 0.0% of supply on-chain right now",
+   "value": 0.0,
+   "source": {
+    "provider": "Solana RPC",
+    "endpoint": "getTokenAccountBalance (slot 479,743,694)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F31",
+   "key": "base_still_trading",
+   "text": "Of 398 similar past graduates, 7.5% were still trading 7-52 days later (95% CI 5.3%-10.6%); all graduates: 8.0%",
+   "value": {
+    "rate": 0.07537688442211055,
+    "k": 30,
+    "n": 398,
+    "ci95": [
+     0.053306524681356715,
+     0.10556602609486954
+    ],
+    "all_rate": 0.07960867063111453
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F32",
+   "key": "base_above_half",
+   "text": "1.3% of them held more than half their graduation price after 7+ days (n=306)",
+   "value": {
+    "rate": 0.013071895424836602,
+    "k": 4,
+    "n": 306,
+    "ci95": [
+     0.005094748461353974,
+     0.033123489502818695
+    ]
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F33",
+   "key": "base_above_half_1h",
+   "text": "23.9% were above half their graduation price one hour in (n=397)",
+   "value": {
+    "rate": 0.23929471032745592,
+    "k": 95,
+    "n": 397,
+    "ci95": [
+     0.19995052858252987,
+     0.2836360053500759
+    ]
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "data/cohort.csv.gz (5,417 graduations; CoinGecko snapshots 2 & 7 Dec 2026)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  },
+  {
+   "id": "F34",
+   "key": "base_day7",
+   "text": "Random sample, minute 90 -> day 7: median -46.5%, 52.3% above -50% (n=65)",
+   "value": {
+    "n": 65,
+    "median_return": -0.4653,
+    "share_above_minus50": 0.5231,
+    "share_below_minus90": 0.1692
+   },
+   "source": {
+    "provider": "Coroner cohort",
+    "endpoint": "Graveyard after90 sample (CoinGecko OHLCV)",
+    "url": null,
+    "fetched_at": "2026-12-10 09:08 UTC"
+   }
+  }
+ ],
+ "narrative": "The main pool is 0.1 hours old with $24.37 of liquidity. [F14][F15] Since its first candle the price moved -95.6%, and it sits 96.8% below its high. [F19][F20] On-chain, mint and freeze authority are revoked. [F26][F27] 2 structural red flag(s) found. [F31] In a random sample of earlier graduates, the typical token lost about half its minute-90 price by day 7. [F34] The agent raised 2 severe and 4 caution flag(s). [F6][F9][F11][F14][F15][F20]",
+ "narrative_check": {
+  "ok": true,
+  "template": true
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "token_market",
+   "args": {
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "summary": "HNR: price $5.65e-08, FDV $112.91, liquidity $107.16, 24h vol $227.65",
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "ticker_clones",
+   "args": {
+    "symbol": "HNR",
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F6"
+   ],
+   "summary": "9 other Solana token(s) in CoinGecko search results also trade as 'HNR'; the most liquid is 7fcrG7.. ($10.1k), not this one",
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "token_info",
+   "args": {
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ],
+   "summary": "None holders, top10 None%, mint auth no, freeze auth no",
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "token_pools",
+   "args": {
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
+   ],
+   "summary": "main pool 6cBF8R.. on pumpswap, age 0.1 h, liquidity $24.37",
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "price_history",
+   "args": {
+    "pool": "6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374"
+   },
+   "ms": 0,
+   "facts": [
+    "F19",
+    "F20",
+    "F21"
+   ],
+   "summary": "5-minute: -95.6% since first candle, -96.8% from high, last trade candle 0.1 h ago",
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "recent_trades",
+   "args": {
+    "pool": "6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374"
+   },
+   "ms": 0,
+   "facts": [
+    "F22",
+    "F23",
+    "F24"
+   ],
+   "summary": "57 trades, 37/20 buys/sells, 30 wallets, top wallet 28.2% of volume",
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "solana_mint_account",
+   "args": {
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump"
+   },
+   "ms": 0,
+   "facts": [
+    "F25",
+    "F26",
+    "F27",
+    "F28"
+   ],
+   "summary": "token-2022, mint auth revoked, freeze auth revoked",
+   "error": null
+  },
+  {
+   "step": 8,
+   "tool": "solana_largest_accounts",
+   "args": {
+    "mint": "J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump",
+    "pool": "6cBF8R7h7iLfVV2Hs8aMqFkycMuef8JC63oQdxVb7374"
+   },
+   "ms": 0,
+   "facts": [
+    "F29",
+    "F30"
+   ],
+   "summary": "pool_vault_share 41.8%, dev_wallet_share 0.0%",
+   "error": null
+  },
+  {
+   "step": 9,
+   "tool": "survival_base_rates",
+   "args": {
+    "liquidity_usd": 24.37,
+    "launchpad": "pump.fun"
+   },
+   "ms": 23,
+   "facts": [
+    "F31",
+    "F32",
+    "F33",
+    "F34"
+   ],
+   "summary": "398 similar graduates: 7.5% still trading 7d+ (all: 8.0%)",
+   "error": null
+  }
+ ],
+ "candles": [
+  [
+   1796893200,
+   3.5446831534655836e-09
+  ]
+ ],
+ "base_rates": {
+  "matched_on": {
+   "liquidity_usd": 24.37,
+   "launchpad": "pump.fun"
+  },
+  "n_matched": 400,
+  "matched": {
+   "still_trading_7d_plus": {
+    "rate": 0.07537688442211055,
+    "k": 30,
+    "n": 398,
+    "ci95": [
+     0.053306524681356715,
+     0.10556602609486954
+    ]
+   },
+   "above_half_7d_plus": {
+    "rate": 0.013071895424836602,
+    "k": 4,
+    "n": 306,
+    "ci95": [
+     0.005094748461353974,
+     0.033123489502818695
+    ]
+   },
+   "above_half_1h": {
+    "rate": 0.23929471032745592,
+    "k": 95,
+    "n": 397,
+    "ci95": [
+     0.19995052858252987,
+     0.2836360053500759
+    ]
+   },
+   "above_half_24h": {
+    "rate": 0.13793103448275862,
+    "k": 4,
+    "n": 29,
+    "ci95": [
+     0.05497350852047822,
+     0.30559357712699325
+    ]
+   },
+   "median_age_days": 23.5
+  },
+  "all_graduates": {
+   "still_trading_7d_plus": {
+    "rate": 0.07960867063111453,
+    "k": 415,
+    "n": 5213,
+    "ci95": [
+     0.07256626496027135,
+     0.08727021541130059
+    ]
+   },
+   "above_half_7d_plus": {
+    "rate": 0.01727726894254788,
+    "k": 83,
+    "n": 4804,
+    "ci95": [
+     0.013959563303719325,
+     0.021366392526439477
+    ]
+   },
+   "above_half_1h": {
+    "rate": 0.2971307529366455,
+    "k": 1543,
+    "n": 5193,
+    "ci95": [
+     0.28485478380657603,
+     0.3097066513543495
+    ]
+   },
+   "above_half_24h": {
+    "rate": 0.14122137404580154,
+    "k": 37,
+    "n": 262,
+    "ci95": [
+     0.10422266672594346,
+     0.18858929347893041
+    ]
+   },
+   "median_age_days": 33.0
+  },
+  "day7_after_min90_random_sample": {
+   "n": 65,
+   "median_return": -0.4653,
+   "share_above_minus50": 0.5231,
+   "share_below_minus90": 0.1692
+  },
+  "notes": [
+   "cohort: 5417 Solana launchpad graduations 2026-10-16..2026-11-30",
+   "'still trading' = at least $100 of 24h volume in the CoinGecko snapshot of 7 Dec 2026 (token ages 7-52 days)",
+   "'above half' = price at the 2 Dec 2026 CoinGecko snapshot above 50% of the graduation price (tokens at least 7 days old; tokens with no price count as not above)"
+  ]
+ },
+ "seconds": 0.0,
+ "attribution": "Data by CoinGecko (https://www.coingecko.com). On-chain reads: Solana RPC.",
+ "disclaimer": "Not financial advice. Base rates describe what happened to similar past tokens; they are not a prediction for this one. Data by CoinGecko; on-chain reads from Solana RPC.",
+ "sha256": "a20fb399a7609cf0c62657c9bcc1f1d86d692e1424924d4c43b96d35db04f1ba",
+ "api_mode": "public",
+ "replayed": true,
+ "cassette": "cassettes/J56QpgzNBhKmQnbgCx5qqdnmy7eZMYSvacoTMm9Rpump.json.gz"
+}

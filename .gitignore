@@ -1,0 +1,6 @@
+.env
+.cache/
+.coroner/
+__pycache__/
+*.pyc
+cassettes/_pending.json.gz
